@@ -1,0 +1,22 @@
+Local macOS validation, Node 22.22.3, Vitest 3.2.7
+Branch commit: b034c23ddb. Baseline: cc6bfe9b83.
+Branch command: CINDY_VITEST_MAX_WORKERS=2 pnpm test:unit:related
+Baseline comparison: identical Desktop Vitest related input paths and exclusions, --run --pool=threads --maxWorkers=2, in a separate checkout.
+
+Branch first run: 269 files passed, 2 failed before interruption.
+Branch retry: 270 files passed, 1 failed before interruption.
+Baseline: 317 files passed, 2 failed, 1 skipped before interruption.
+In both branch runs: botLifecycleService.test.ts passed all 44 tests.
+In all three runs: the Vitest process was terminated by SIGSEGV.
+
+Shared macOS crash stack (selected symbols):
+v8::internal::GlobalHandles::InvokeFirstPassWeakCallbacks()
+v8::internal::Heap::PerformGarbageCollection(...)
+v8::internal::CppHeap::DetachIsolate()
+node::worker::WorkerThreadData::~WorkerThreadData()
+
+The same 54 globalShortcut.test.ts assertions failed on branch and baseline.
+The ACP shared-service startup recover assertion reproduced when the test file
+was run separately on both commits (1 failed, 1,223 passed in each run).
+The ACP test passed in the branch's related retry.
+The complete suite was not verified locally. Use GitHub CI for the full result.
